@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vizualizatè Mizik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎵</span>
+                <h1>Vizualizatè Mizik</h1>
+            </div>
+            <p class="subtitle">Wè mizik ou an aksyon!</p>
+        </header>
+
+        <!-- Upload Section -->
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">🎧</div>
+                <h2>Upload yon chanson pou kòmanse</h2>
+                <p>Klike oswa drag & drop fichye audio ou</p>
+                <button class="btn btn-upload" id="uploadBtn">
+                    ➕ Chwazi Audio
+                </button>
+                <input type="file" id="fileInput" accept="audio/*" style="display: none;">
+                <p class="upload-hint">Sipòte: MP3, WAV, OGG, M4A</p>
+            </div>
+
+            <!-- Sample Tracks -->
+            <div class="sample-section">
+                <h3>Oswa itilize yon egzanp:</h3>
+                <div class="sample-tracks">
+                    <button class="sample-btn" data-demo="1">
+                        🎹 Demo 1 - Electronic
+                    </button>
+                    <button class="sample-btn" data-demo="2">
+                        🎸 Demo 2 - Rock
+                    </button>
+                    <button class="sample-btn" data-demo="3">
+                        🎺 Demo 3 - Jazz
+                    </button>
+                </div>
+                <p class="demo-note">⚠️ Demo tracks itilize microphone ou oswa yon ton test</p>
+            </div>
+        </div>
+
+        <!-- Visualizer Section -->
+        <div class="visualizer-section hidden" id="visualizerSection">
+            <!-- Controls -->
+            <div class="controls-panel">
+                <div class="player-controls">
+                    <button class="control-btn" id="playBtn">
+                        <span class="icon">▶️</span>
+                    </button>
+                    <button class="control-btn" id="pauseBtn" style="display: none;">
+                        <span class="icon">⏸️</span>
+                    </button>
+                    <button class="control-btn" id="stopBtn">
+                        <span class="icon">⏹️</span>
+                    </button>
+                </div>
+
+                <div class="track-info">
+                    <div class="track-name" id="trackName">-</div>
+                    <div class="track-time">
+                        <span id="currentTime">0:00</span> / 
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+
+                <div class="volume-control">
+                    <span class="volume-icon">🔊</span>
+                    <input type="range" 
+                           id="volumeSlider" 
+                           min="0" 
+                           max="100" 
+                           value="70" 
+                           class="slider">
+                    <span class="volume-value" id="volumeValue">70%</span>
+                </div>
+
+                <button class="btn btn-new-track" id="newTrackBtn">
+                    🔄 Nouvo Chanson
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Visualizer Canvas -->
+            <div class="canvas-container">
+                <canvas id="visualizer"></canvas>
+            </div>
+
+            <!-- Visualization Controls -->
+            <div class="viz-controls">
+                <div class="viz-modes">
+                    <h3>🎨 Mod Vizualizasyon:</h3>
+                    <div class="mode-buttons">
+                        <button class="mode-btn active" data-mode="bars">
+                            📊 Bars
+                        </button>
+                        <button class="mode-btn" data-mode="wave">
+                            〰️ Wave
+                        </button>
+                        <button class="mode-btn" data-mode="circle">
+                            ⭕ Circle
+                        </button>
+                        <button class="mode-btn" data-mode="particles">
+                            ✨ Particles
+                        </button>
+                    </div>
+                </div>
+
+                <div class="viz-settings">
+                    <h3>⚙️ Settings:</h3>
+                    
+                    <div class="setting-group">
+                        <label>
+                            🌈 Koulè:
+                            <select id="colorScheme">
+                                <option value="rainbow">Rainbow</option>
+                                <option value="neon">Neon</option>
+                                <option value="fire">Fire</option>
+                                <option value="ocean">Ocean</option>
+                                <option value="purple">Purple</option>
+                                <option value="green">Green</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="mirrorEffect" checked>
+                            🪞 Mirror Effect
+                        </label>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="smoothing" checked>
+                            🎚️ Smoothing
+                        </label>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>
+                            📏 Sensitivity:
+                            <input type="range" 
+                                   id="sensitivity" 
+                                   min="50" 
+                                   max="200" 
+                                   value="100" 
+                                   class="slider-small">
+                            <span id="sensitivityValue">100%</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">FPS:</span>
+                    <span class="stat-value" id="fps">60</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Frequency Bands:</span>
+                    <span class="stat-value">128</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Status:</span>
+                    <span class="stat-value" id="status">Ready</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 | Christopher | All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
